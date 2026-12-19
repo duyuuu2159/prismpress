@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fcfbf8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>PrismPress — Print studio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 28'%3E%3Cpath fill='%231743d7' d='M0 28 9 0h8L8 28Z'/%3E%3Cpath fill='%23191a19' d='M10 28 19 0h8l-9 28Z'/%3E%3Cpath fill='%23ff482a' d='M20 28 29 0h7l-8 28Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="src/studio.css">
+</head>
+<body>
+  <header>
+    <div class="group branding">
+      <h1><svg aria-hidden="true" viewBox="0 0 38 28"><path fill="#1743d7" d="M0 28 9 0h8L8 28Z"/><path fill="#191a19" d="M10.5 28 19.5 0h8l-9 28Z"/><path fill="#ff482a" d="M21 28 30 0h8l-9 28Z"/></svg>PrismPress</h1>
+      <span class="divider"></span>
+      <button class="icon" id="undo" data-tip="undo" data-icon="undo" disabled></button>
+      <button class="icon" id="redo" data-tip="redo" data-icon="redo" disabled></button>
+    </div>
+    <button id="titleBtn" class="quiet" data-tip="rename"><span id="titleName">Pacifica</span><i data-icon="pencil"></i></button>
+    <div class="group projectTools">
+      <button id="language" class="quiet" data-tip="language"><i data-icon="language"></i><span>中文</span></button>
+      <div class="menuAnchor">
+        <button id="project" data-tip="project" aria-expanded="false" aria-controls="menu">
+          <i data-icon="folder"></i><span data-t="project"></span><i data-icon="down"></i>
+        </button>
+        <div id="menu" class="menu" hidden>
+          <button id="open" data-icon="folder"><span data-t="open"></span><kbd>⌘/Ctrl O</kbd></button>
+          <button id="save" data-icon="save"><span data-t="save"></span><kbd>⌘/Ctrl S</kbd></button>
+          <button id="rename" data-icon="pencil" data-t="rename"></button>
+          <hr>
+          <button id="reset" data-icon="reset" data-t="reset"></button>
+          <button id="guide" data-icon="help"><span data-t="guide"></span><kbd>?</kbd></button>
+        </div>
+      </div>
+      <button id="export" class="primary" data-tip="export" data-icon="download" data-t="export"></button>
+    </div>
+  </header>
+  <main>
+    <section id="desk" data-label="workspace">
+      <div class="toolbar">
+        <div class="group">
+          <button id="import" data-tip="import"><i data-icon="image"></i><span data-t="import"></span></button>
+          <button id="samples" data-tip="samples"><i data-icon="grid"></i><span data-t="samples"></span><i data-icon="down"></i></button>
+        </div>
+        <div class="group">
+          <button id="compare" data-tip="compare" aria-pressed="false"><i data-icon="compare"></i><span data-t="original"></span></button>
+          <div class="group zoom">
+            <button id="minus" class="icon" data-icon="minus" data-tip="zoomOut"></button>
+            <button id="fit" data-tip="fit" data-t="fit"></button>
+            <button id="plus" class="icon" data-icon="plus" data-tip="zoomIn"></button>
+          </div>
+        </div>
+      </div>
+      <div id="viewport">
+        <div id="sheet" hidden>
+          <canvas id="proof" role="img" data-label="workspace"></canvas>
+          <i class="reg tl"></i><i class="reg tr"></i><i class="reg bl"></i><i class="reg br"></i>
+        </div>
+        <div class="loader"><div></div><span data-t="preparing"></span></div>
+      </div>
+      <div class="deskFoot">
+        <button id="dimensions" data-tip="resolution" class="quiet"><span id="pixels"></span><span id="dpi"></span></button>
+        <div id="views" class="group segments" data-label="preview" role="group">
+          <button id="all" data-icon="layers" data-t="composite" aria-pressed="true"></button>
+          <button class="plate" data-plate="0"><i></i>01</button>
+          <button class="plate" data-plate="1"><i></i>02</button>
+          <button class="plate" data-plate="2"><i></i>03</button>
+        </div>
+        <div class="rightFoot">
+          <span id="coverage"></span>
+          <button id="focus" class="icon" data-tip="focus" data-icon="expand" aria-pressed="false"></button>
+        </div>
+      </div>
+      <div id="dropHint" hidden data-icon="image" data-t="drop"></div>
+    </section>
+
+    <aside data-label="inspector">
+      <nav id="tabs" data-label="inspector">
+        <button data-section="palette" data-t="inks" aria-pressed="true"></button>
+        <button data-section="separate" data-t="separation"></button>
+        <button data-section="halftone" data-t="halftone"></button>
+        <button data-section="paper" data-t="paper"></button>
+      </nav>
+      <div id="controls">
+        <section id="palette" class="active">
+          <div class="row">
+            <h2 data-t="palette"></h2>
+            <div class="group segments" id="count" role="group" data-label="count">
+              <button data-count="2" data-t="two" aria-pressed="true"></button>
+              <button data-count="3" data-t="three"></button>
+            </div>
+          </div>
+          <button id="paletteBtn" class="select"><span class="chips"></span><span id="paletteName"></span><i data-icon="down"></i></button>
+          <div id="inkCards"></div>
+        </section>
+        <section id="separate">
+          <div class="row">
+            <h2 data-t="separation"></h2>
+            <label class="select">
+              <select id="separation" data-label="separation">
+                <option value="color" data-t="color"></option>
+                <option value="tone" data-t="tone"></option>
+              </select><i data-icon="down"></i>
+            </label>
+          </div>
+          <div data-slider="contrast"></div>
+          <div data-slider="balance"></div>
+        </section>
+        <section id="halftone">
+          <div class="row">
+            <h2 data-t="halftone"></h2>
+            <button id="aboutScreens" class="icon" data-icon="help" data-tip="guide"></button>
+          </div>
+          <div id="screens" role="group" data-label="halftone"></div>
+          <div data-slider="size"></div>
+          <div data-slider="drift"></div>
+        </section>
+        <section id="paper">
+          <div class="row">
+            <h2 data-t="paper"></h2>
+            <label class="select" id="paperSelect">
+              <i></i><select id="stock" data-label="paper"></select><i data-icon="down"></i>
+            </label>
+          </div>
+          <div data-slider="texture"></div>
+        </section>
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="sampleDialog" aria-labelledby="sampleTitle">
+    <h2 data-t="samples" id="sampleTitle"></h2>
+    <p data-t="sampleHint"></p>
+    <div id="sampleChoices"></div>
+  </dialog>
+  <dialog id="paletteDialog" aria-labelledby="palTitle">
+    <h2 id="palTitle" data-t="palette"></h2>
+    <div id="paletteList"></div>
+  </dialog>
+  <dialog id="inkDialog" aria-labelledby="inkTitle">
+    <h2 id="inkTitle"></h2>
+    <div class="row colorEdit">
+      <label id="picker"><input type="color" id="color" data-label="ink"></label>
+      <input id="hex" type="text" data-label="hex" maxlength="7" autocomplete="off" spellcheck="false">
+      <button id="restoreInk" data-t="resetInk" data-icon="reset"></button>
+    </div>
+    <div data-slider="density"></div>
+    <div data-slider="angle"></div>
+    <div data-slider="x"></div>
+    <div data-slider="y"></div>
+    <p id="netOffset"></p>
+    <div class="actions"><button id="cancelInk" data-t="cancel"></button><button id="doneInk" class="primary" data-t="apply"></button></div>
+  </dialog>
+  <dialog id="renameDialog" aria-labelledby="renameTitle">
+    <h2 id="renameTitle" data-t="rename"></h2>
+    <form method="dialog" id="renameForm">
+      <input type="text" id="name" data-label="name" maxlength="64" required autocomplete="off">
+      <div class="actions"><button type="button" data-close data-t="cancel"></button><button class="primary" data-t="apply"></button></div>
+    </form>
+  </dialog>
+  <dialog id="replaceDialog" aria-labelledby="replaceTitle">
+    <h2 id="replaceTitle" data-t="replaceTitle"></h2>
+    <p data-t="replaceHint"></p>
+    <div class="actions">
+      <button data-close data-t="cancel"></button>
+      <button id="replace" class="primary" data-t="replace"></button>
+    </div>
+  </dialog>
+  <dialog id="exportDialog" aria-labelledby="exportTitle">
+    <h2 id="exportTitle" data-t="export"></h2>
+    <div class="row printSize">
+      <div><b id="printPX"></b><span id="printMM"></span></div>
+      <label><input id="ppi" type="number" min="72" max="1200" step="1" required data-label="resolution"> PPI</label>
+    </div>
+    <div id="fileTypes" role="group" data-label="format"></div>
+    <p id="formatHint"></p>
+    <button id="download" class="primary" data-icon="download"><span></span></button>
+  </dialog>
+  <dialog id="guideDialog" aria-labelledby="guideTitle">
+    <h2 id="guideTitle" data-t="guide"></h2>
+    <div id="guideBody"></div>
+  </dialog>
+  <dialog id="progress" aria-labelledby="progressTitle">
+    <h2 id="progressTitle" data-t="preparing"></h2><progress max="100"></progress>
+  </dialog>
+  <input hidden type="file" id="imageFile" accept="image/png,image/jpeg,image/webp">
+  <input hidden type="file" id="projectFile" accept=".json,.prismpress.json,application/json">
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+  <noscript>Enable JavaScript to use PrismPress. 请启用 JavaScript。</noscript>
+  <script src="src/press.js"></script>
+  <script src="src/pack.js"></script>
+  <script src="src/art.js"></script>
+  <script src="src/media.js"></script>
+  <script src="src/raster.js"></script>
+  <script src="src/controls.js"></script>
+  <script src="src/studio.js"></script>
+</body>
+</html>

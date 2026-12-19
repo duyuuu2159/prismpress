@@ -1,0 +1,42 @@
+name: Offline studio
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      matrix:
+        node: [20, 22, 24]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - run: node tools/inline.cjs "$RUNNER_TEMP/PrismPress.html"
+      - run: node tools/press.cjs examples/Pacifica.prismpress.json "$RUNNER_TEMP/art.zip"
+      - run: node tools/verify.cjs "$RUNNER_TEMP/art.zip"
+      - run: node tools/verify.cjs examples/study.zip
+      - uses: actions/upload-artifact@v4
+        if: matrix.node == 22
+        with:
+          name: PrismPress
+          path: ${{ runner.temp }}/PrismPress.html
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Set up optional test-only browser driver
+        run: npm install --prefix "$RUNNER_TEMP/qa" --no-save playwright-core@1.66.1
+      - name: Check standalone file offline
+        run: |
+          node tools/inline.cjs "$RUNNER_TEMP/PrismPress.html"
+          export STUDIO_PATH="$RUNNER_TEMP/PrismPress.html"
+          export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
+          export BROWSER_EXE="$(command -v google-chrome)"
+          export QA_OUT="$RUNNER_TEMP/exports"
+          node tests/browser.cjs

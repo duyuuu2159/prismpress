@@ -1,0 +1,16 @@
+{
+  "name": "prismpress",
+  "version": "1.0.0",
+  "description": "An offline two- and three-ink poster studio with auditable print separations.",
+  "license": "MIT",
+  "author": "PrismPress Contributors",
+  "type": "commonjs",
+  "main": "src/press.js",
+  "files": ["index.html", "src", "tools", "README.zh-CN.md", "examples", "docs"],
+  "scripts": {
+    "test": "node --test tests/core.test.cjs tests/files.test.cjs tests/cli.test.cjs",
+    "test:browser": "node tests/browser.cjs"
+  },
+  "engines": { "node": ">=20" },
+  "keywords": ["halftone", "printmaking", "riso", "offline", "separations", "poster"]
+}
