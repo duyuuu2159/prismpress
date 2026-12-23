@@ -6,6 +6,8 @@
 
 ![PrismPress showing the Pacifica print, two ink plates, halftone and paper controls](docs/studio.png)
 
+**Language links.** Open `prismpress.html?lang=zh-CN` or append `?lang=en` to the editor URL to choose the initial UI language. Without a recognised value the usual default applies. The language switch stays available.
+
 ## Try it offline
 
 Double-click [index.html](index.html) with the `src/` directory beside it. No install, server, account, remote fonts or network connection. Choose English or 简体中文 in the header. On a phone the inspector moves below the proof; tap **Inks**, **Separation**, **Halftone** or **Paper**.

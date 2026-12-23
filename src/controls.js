@@ -79,7 +79,10 @@ const PrismUI = (() => {
     sliders: 'M3 7h4m5 0h9M3 17h10m5 0h3M7 7a2.5 2.5 0 1 1 5 0 2.5 2.5 0 1 1-5 0M13 17a2.5 2.5 0 1 1 5 0 2.5 2.5 0 1 1-5 0',
     check: 'M4 13l5 5L20 6'
   };
-  let lang = (new URLSearchParams(location.search).get('lang') || navigator.language).startsWith('zh') ? 1 : 0;
+  const linkedLocale = new URLSearchParams(location.search).get('lang')?.toLowerCase();
+  const linkedLanguage = /^zh(?:-[a-z]{2,8})*$/i.test(linkedLocale || '') ? 'zh'
+    : linkedLocale === 'en' ? 'en' : null;
+  let lang = /^zh(?:-|$)/i.test(linkedLanguage ?? navigator.language) ? 1 : 0;
   const t = id => labels[id][lang];
   const icon = id => '<svg aria-hidden="true" class="symbol ' + id + '" viewBox="0 0 24 24"><path d="' + paths[id] + '"/></svg>';
   const $ = id => document.getElementById(id);
