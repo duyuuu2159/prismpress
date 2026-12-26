@@ -1,3 +1,5 @@
+> **Development has moved.** [Open the maintained project](https://github.com/duyuuu2159/duyu-offline/tree/main/apps/prismpress). This repository preserves the original versions and history.
+
 # PrismPress
 
 [简体中文](README.zh-CN.md) · [How the files work](docs/format.md) · [MIT](LICENSE)

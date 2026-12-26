@@ -1,3 +1,5 @@
+> **维护地址已变更。** [查看新版源码和文档](https://github.com/duyuuu2159/duyu-offline/blob/main/apps/prismpress/README.zh-CN.md) · 本仓库保留原有版本与提交记录。
+
 # PrismPress · 离线版画工作室
 
 [English](README.md) · [文件与渲染说明](docs/format.md) · [MIT 许可](LICENSE)
